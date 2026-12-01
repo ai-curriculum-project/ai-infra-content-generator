@@ -272,6 +272,22 @@
         "AI Assurance Manager",
         "Responsible AI Auditor"
       ]
+    },
+    {
+      "id": "ai-agent-governance-engineer",
+      "title": "AI Agent Governance Engineer",
+      "level": 30,
+      "learning_repo": "ai-agent-governance-engineer-learning",
+      "solution_repo": "ai-agent-governance-engineer-solutions",
+      "aliases": [
+        "Agentic Governance Engineer",
+        "Agent Identity Engineer",
+        "Agentic Identity Engineer",
+        "Agent Gateway Engineer",
+        "Agent Identity Security Engineer",
+        "MCP Platform Governance Engineer",
+        "Agent Authorization Engineer"
+      ]
     }
   ]
 }
