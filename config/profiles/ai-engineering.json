@@ -32,7 +32,8 @@
     "forward-deployed-engineer": "Customer discovery, integrating into enterprise stacks, evals on customer data, demo→production, field feedback loops",
     "agent-platform-engineer": "Internal agent platforms: harnesses, tool & MCP registries, sandboxing, permissions, shared evals & tracing, paved roads",
     "voice-agent-engineer": "STT/TTS & speech-to-speech, latency & turn-taking, telephony/WebRTC, vision inputs, voice & multimodal evals",
-    "ai-engineering-manager": "Hiring & leveling AI roles, planning non-deterministic work, eval-driven delivery, vendor risk, teams that use coding agents"
+    "ai-engineering-manager": "Hiring & leveling AI roles, planning non-deterministic work, eval-driven delivery, vendor risk, teams that use coding agents",
+    "context-engineer": "Context Envelope Design & Token Budgets, Agent Memory Systems, Tool Surface & Delegation Design, Context Governance & Data Contracts, Context Evaluati"
   },
   "quick_start_role": "agentic-ai-developer",
   "technologies": {
