@@ -207,6 +207,21 @@
         "Analyst, AI Automation",
         "Process & AI Analyst"
       ]
+    },
+    {
+      "id": "ai-augmented-consultant",
+      "title": "AI-Augmented Consultant",
+      "level": 30,
+      "learning_repo": "ai-augmented-consultant-learning",
+      "solution_repo": "ai-augmented-consultant-solutions",
+      "aliases": [
+        "AI Transformation Consultant",
+        "Generative AI Consultant",
+        "AI Strategy Consultant",
+        "Enterprise AI Transformation Consultant",
+        "AI Implementation Consultant",
+        "Applied AI Consultant"
+      ]
     }
   ]
 }
