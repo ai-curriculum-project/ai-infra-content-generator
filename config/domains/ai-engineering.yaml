@@ -270,6 +270,22 @@
         "AI Team Lead",
         "Head of AI Engineering"
       ]
+    },
+    {
+      "id": "context-engineer",
+      "title": "Context Engineer",
+      "level": 30,
+      "learning_repo": "context-engineer-learning",
+      "solution_repo": "context-engineer-solutions",
+      "aliases": [
+        "AI Context Engineer",
+        "Agentic Context Engineer",
+        "Senior Clinical Context Engineer",
+        "Internal Context Engineer",
+        "Principal AI Engineer, Context",
+        "Context Engineering Engineer",
+        "Context Engineer / Agentic Software Engineer"
+      ]
     }
   ]
 }
