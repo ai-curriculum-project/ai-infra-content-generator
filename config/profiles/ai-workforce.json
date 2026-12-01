@@ -27,7 +27,8 @@
     "ai-augmented-analyst": "AI-assisted analysis & SQL, checking generated numbers, notebook agents, reproducibility, communicating uncertainty",
     "ai-augmented-product-manager": "AI in discovery & specs, prototyping with agents, judging AI output quality, PRDs as context, shipping faster safely",
     "ai-augmented-team-manager": "Redesigning team workflows, review norms for AI-made work, measuring real productivity, skills & career growth",
-    "ai-enablement-lead": "Org-wide AI adoption: tool selection, usage policy, training programs, champions networks, measuring impact"
+    "ai-enablement-lead": "Org-wide AI adoption: tool selection, usage policy, training programs, champions networks, measuring impact",
+    "ai-workflow-specialist": "Finding workflows that are worth automating, Building in no-code and low-code AI platforms, Prompts inside workflows, Running the automation like a pr"
   },
   "quick_start_role": "ai-assisted-software-engineer",
   "technologies": {

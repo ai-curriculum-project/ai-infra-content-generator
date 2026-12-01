@@ -43,7 +43,7 @@
     }
   ],
   "maintained_by": {
-    "_comment": "Project maintainership attribution. Used by aicg org rebrand to write the footer, and by the audits to treat references to these orgs as legitimate (not 'orphan'). Distinct from the source policy for curriculum content — those rules are unchanged.",
+    "_comment": "Project maintainership attribution. Used by aicg org rebrand to write the footer, and by the audits to treat references to these orgs as legitimate (not 'orphan'). Distinct from the source policy for curriculum content \u2014 those rules are unchanged.",
     "name": "VeriSwarm.ai",
     "url": "https://veriswarm.ai",
     "phrasing": "Maintained by [VeriSwarm.ai](https://veriswarm.ai)",
@@ -189,6 +189,23 @@
         "AI Productivity Lead",
         "AI Champion Program Lead",
         "Director of AI Enablement"
+      ]
+    },
+    {
+      "id": "ai-workflow-specialist",
+      "title": "AI Workflow Specialist",
+      "level": 25,
+      "learning_repo": "ai-workflow-specialist-learning",
+      "solution_repo": "ai-workflow-specialist-solutions",
+      "aliases": [
+        "AI Workflow Designer",
+        "AI Automation Specialist",
+        "Intelligent Automation Analyst",
+        "AI Operations Specialist (Agentic Workflows)",
+        "AI Process Designer",
+        "AI Business Operations Specialist",
+        "Analyst, AI Automation",
+        "Process & AI Analyst"
       ]
     }
   ]
