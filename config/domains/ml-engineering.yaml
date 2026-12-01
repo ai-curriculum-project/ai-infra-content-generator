@@ -254,6 +254,20 @@
         "Geospatial AI/ML Engineer",
         "Vision Foundation Models Engineer"
       ]
+    },
+    {
+      "id": "recommendation-systems-engineer",
+      "title": "Recommendation Systems Engineer",
+      "level": 40,
+      "learning_repo": "recommendation-systems-engineer-learning",
+      "solution_repo": "recommendation-systems-engineer-solutions",
+      "aliases": [
+        "Ranking ML Engineer",
+        "Personalization Engineer",
+        "Ads Ranking Engineer",
+        "Feed Relevance Engineer",
+        "ML Engineer, Search & Recommendations Ranking"
+      ]
     }
   ]
 }
