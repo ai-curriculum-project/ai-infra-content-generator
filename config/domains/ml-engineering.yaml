@@ -240,6 +240,20 @@
         "Synthetic Data Engineer",
         "AI Data Operations Engineer"
       ]
+    },
+    {
+      "id": "computer-vision-engineer",
+      "title": "Computer Vision Engineer",
+      "level": 40,
+      "learning_repo": "computer-vision-engineer-learning",
+      "solution_repo": "computer-vision-engineer-solutions",
+      "aliases": [
+        "Perception Engineer",
+        "Computer Vision & ML Engineer",
+        "Perception / SLAM Engineer",
+        "Geospatial AI/ML Engineer",
+        "Vision Foundation Models Engineer"
+      ]
     }
   ]
 }
