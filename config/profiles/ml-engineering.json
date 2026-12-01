@@ -32,7 +32,8 @@
     "principal-ml-engineer": "Org & industry ML strategy, north-star ML architecture, influence without authority, the technical bar",
     "ai-data-engineer": "Data sourcing & licensing, curation & dedup, labeling ops, synthetic data, contamination checks, dataset versioning",
     "computer-vision-engineer": "Multi-view geometry and calibration, Detection, segmentation, and tracking, SLAM, SfM, and 3D reconstruction, Sensor fusion and non-RGB modalities, Ed",
-    "recommendation-systems-engineer": "Recommender architectures, Multi-stage ranking at scale, Engagement modeling and calibration, A/B testing and off-policy evaluation, Ads auctions and "
+    "recommendation-systems-engineer": "Recommender architectures, Multi-stage ranking at scale, Engagement modeling and calibration, A/B testing and off-policy evaluation, Ads auctions and ",
+    "robotics-ml-engineer": "Robot learning foundations, Simulators, sim-to-real, and digital twins, Diffusion policies and imitation learning, Reinforcement learning for whole-bo"
   },
   "track_note": "Specialist tracks (fine-tuning, evaluation, NLP, training pipelines) branch from ML Engineer and can be taken in any order.",
   "quick_start_role": "ml-engineer",
