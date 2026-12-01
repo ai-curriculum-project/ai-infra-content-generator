@@ -20,7 +20,8 @@
     "cpo": "Discovery to PMF, prioritization, outcome roadmaps, discovery/delivery cadence, experimentation & AI evals",
     "startup-finance-fundraising": "Startup accounting, unit economics, three-statement forecasting, cap tables, convertibles, valuation, fundraising",
     "startup-operations-governance": "Entity formation, founder legal architecture, employment law, HR ops, equity-comp policy, compensation",
-    "startup-exit": "Endgame strategy, M&A structures & acquirer motivations, LOIs, diligence & data rooms, secondaries"
+    "startup-exit": "Endgame strategy, M&A structures & acquirer motivations, LOIs, diligence & data rooms, secondaries",
+    "founding-designer": "The founding designer role at an AI startup, Designing AI product experiences, Design system and brand from zero, Prototyping and shipping at founding"
   },
   "quick_start_role": "startup-foundations",
   "technologies_heading": "🧰 What You'll Build",

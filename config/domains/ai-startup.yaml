@@ -43,7 +43,7 @@
     }
   ],
   "maintained_by": {
-    "_comment": "Project maintainership attribution. Used by aicg org rebrand to write the footer, and by the audits to treat references to these orgs as legitimate (not 'orphan'). Distinct from the source policy for curriculum content — those rules are unchanged.",
+    "_comment": "Project maintainership attribution. Used by aicg org rebrand to write the footer, and by the audits to treat references to these orgs as legitimate (not 'orphan'). Distinct from the source policy for curriculum content \u2014 those rules are unchanged.",
     "name": "VeriSwarm.ai",
     "url": "https://veriswarm.ai",
     "phrasing": "Maintained by [VeriSwarm.ai](https://veriswarm.ai)",
@@ -121,7 +121,7 @@
     "min_evidence_count": 3,
     "min_evidence_window_days": 90
   },
-  "_roles_comment": "Startup domain uses single-repo curricula (repo_model: single). `level` is a path/order index for the three-axis model (functional curricula x role pathways x stage tags), NOT a seniority ladder — a founding PM is not 'junior' to a CTO here.",
+  "_roles_comment": "Startup domain uses single-repo curricula (repo_model: single). `level` is a path/order index for the three-axis model (functional curricula x role pathways x stage tags), NOT a seniority ladder \u2014 a founding PM is not 'junior' to a CTO here.",
   "roles": [
     {
       "id": "startup-foundations",
@@ -233,6 +233,18 @@
         "Founder Exit",
         "Secondaries & Liquidity",
         "Corporate Development (startup)"
+      ]
+    },
+    {
+      "id": "founding-designer",
+      "title": "Founding Designer",
+      "level": 30,
+      "learning_repo": "founding-designer-learning",
+      "solution_repo": "founding-designer-solutions",
+      "aliases": [
+        "Founding Product Designer",
+        "Founding AI Product Design Lead",
+        "First Designer"
       ]
     }
   ]
