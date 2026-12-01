@@ -29,7 +29,8 @@
     "ai-augmented-team-manager": "Redesigning team workflows, review norms for AI-made work, measuring real productivity, skills & career growth",
     "ai-enablement-lead": "Org-wide AI adoption: tool selection, usage policy, training programs, champions networks, measuring impact",
     "ai-workflow-specialist": "Finding workflows that are worth automating, Building in no-code and low-code AI platforms, Prompts inside workflows, Running the automation like a pr",
-    "ai-augmented-consultant": "AI use-case discovery with clients, Consulting production with AI co-pilots, Advising clients on AI adoption, Delivering engagements and growing the p"
+    "ai-augmented-consultant": "AI use-case discovery with clients, Consulting production with AI co-pilots, Advising clients on AI adoption, Delivering engagements and growing the p",
+    "prompt-engineer": "Prompts as product surfaces, Evaluation and regression discipline for prompt work, Designing agent and multi-step behavior, Partnering with domain SME"
   },
   "quick_start_role": "ai-assisted-software-engineer",
   "technologies": {

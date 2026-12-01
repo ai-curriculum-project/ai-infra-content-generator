@@ -222,6 +222,21 @@
         "AI Implementation Consultant",
         "Applied AI Consultant"
       ]
+    },
+    {
+      "id": "prompt-engineer",
+      "title": "Prompt Engineer",
+      "level": 30,
+      "learning_repo": "prompt-engineer-learning",
+      "solution_repo": "prompt-engineer-solutions",
+      "aliases": [
+        "AI Prompt Engineer",
+        "Senior Prompt Engineer",
+        "LLM Prompt Engineer",
+        "AI Interaction Designer / Prompt Analyst",
+        "Prompt Systems Engineer",
+        "Clinical Prompt Engineer"
+      ]
     }
   ]
 }
