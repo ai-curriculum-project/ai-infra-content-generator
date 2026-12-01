@@ -242,6 +242,25 @@
         "LLM Ops Engineer",
         "AI Production Engineer"
       ]
+    },
+    {
+      "id": "ai-network-engineer",
+      "title": "AI Network Engineer",
+      "level": 35,
+      "learning_repo": "ai-infra-ai-network-engineer-learning",
+      "solution_repo": "ai-infra-ai-network-engineer-solutions",
+      "aliases": [
+        "AI Fabric Engineer",
+        "AI Fabric Architect",
+        "AI Datacenter Network Engineer",
+        "Data Center & AI Fabric Network Engineer",
+        "InfiniBand Network Engineer",
+        "Principal AI Network Engineer",
+        "Network Production Engineer, Network.AI",
+        "AI Networking Systems Engineer",
+        "Senior Network Engineer - InfiniBand / UFM",
+        "Front-End Network Engineer (AI Infrastructure)"
+      ]
     }
   ]
 }

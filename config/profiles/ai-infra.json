@@ -20,7 +20,8 @@
         "ml-platform",
         "performance",
         "inference-engineer",
-        "sre"
+        "sre",
+        "ai-network-engineer"
       ]
     },
     {
@@ -58,7 +59,8 @@
     "principal-engineer": "Deep technical expertise, extreme-scale distributed systems, novel infra solutions, mentorship",
     "principal-architect": "Company-wide strategy, multi-year roadmaps, technology selection, architecture governance",
     "inference-engineer": "Serving engines (vLLM, TensorRT-LLM, SGLang), batching & KV cache, quantization, routing, GPU autoscaling, latency/cost SLOs",
-    "sre": "SLOs for model-backed services, LLM & GPU observability, incident response for non-deterministic failures, provider dependency risk, chaos testing"
+    "sre": "SLOs for model-backed services, LLM & GPU observability, incident response for non-deterministic failures, provider dependency risk, chaos testing",
+    "ai-network-engineer": "RDMA Fundamentals for AI Workloads, InfiniBand Fabric Design and Operation, Collective Communication Tuning (NCCL/RCCL), AI Datacenter Network Archite"
   },
   "track_note": "All 11 infrastructure tracks are actively maintained. Work focuses on depth, runtime validation, and human review. See the [Career Progression Guide](https://github.com/ai-infra-curriculum/.github/blob/main/CAREER_PROGRESSION.md) for role and skill mapping, and the [Curriculum Cross-Reference](https://github.com/ai-infra-curriculum/.github/blob/main/CURRICULUM_CROSS_REFERENCE.md) for how modules connect.",
   "quick_start_role": "junior-engineer",
