@@ -36,7 +36,8 @@
     "head-of-ai-governance": "Running the program, board & audit reporting, regulator engagement, regulatory change, program maturity",
     "chief-ai-officer": "AI regulation & risk, model risk management, responsible AI, AI security, audit evidence, board reporting",
     "ai-privacy-engineer": "Data minimization, PII detection & redaction, memorization & extraction risk, consent & DSRs for models, GDPR/state-law reviews",
-    "ai-auditor": "Audit planning vs ISO/IEC 42001, NIST AI RMF & EU AI Act, evidence sampling, control testing, findings, assurance reports"
+    "ai-auditor": "Audit planning vs ISO/IEC 42001, NIST AI RMF & EU AI Act, evidence sampling, control testing, findings, assurance reports",
+    "ai-agent-governance-engineer": "Agent Identity and Delegated Authorization Foundations, MCP Server Governance and Tool-Permission Control Planes, Human-in-the-Loop Approval and Chang"
   },
   "quick_start_role": "ai-governance-analyst",
   "technologies_heading": "🛠️ Frameworks & Tools Covered",
