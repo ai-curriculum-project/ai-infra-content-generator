@@ -268,6 +268,21 @@
         "Feed Relevance Engineer",
         "ML Engineer, Search & Recommendations Ranking"
       ]
+    },
+    {
+      "id": "robotics-ml-engineer",
+      "title": "Robotics ML Engineer",
+      "level": 40,
+      "learning_repo": "robotics-ml-engineer-learning",
+      "solution_repo": "robotics-ml-engineer-solutions",
+      "aliases": [
+        "Robot Learning Engineer",
+        "Embodied AI Engineer",
+        "Robotic Foundation Model Engineer",
+        "Deep Learning Manipulation Engineer",
+        "Sim-to-Real Engineer",
+        "ML Engineer, Humanoid Robotics"
+      ]
     }
   ]
 }
