@@ -373,14 +373,28 @@ def handle_refresh_links_item(
     # Dedupe URLs from the audit before resolving — the audit can emit
     # the same URL once per occurrence, but the resolution is the same
     # and re-resolving wastes HTTP calls.
+    # Normalize and drop non-citation URLs too: items recorded before the
+    # audit learned to skip placeholders/globs/signed URLs (and with an
+    # inline-code backtick glued on) must clear on retry, not re-defer.
+    from .freshness import is_unfetchable_url, normalize_url
+
     urls: list[str] = []
     seen: set[str] = set()
+    had_any = False
     for detail in item.get("details") or []:
-        url = detail.get("url")
-        if not url or url in seen:
+        raw = detail.get("url")
+        if not raw:
+            continue
+        had_any = True
+        url = normalize_url(raw)
+        if url in seen or is_unfetchable_url(url):
             continue
         seen.add(url)
         urls.append(url)
+    if had_any and not urls:
+        result["status"] = "no_action_now_alive"
+        result["reason"] = "only_placeholder_urls"
+        return result
     if not urls:
         result["status"] = "skipped"
         result["reason"] = "no_urls"

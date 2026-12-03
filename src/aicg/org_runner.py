@@ -715,15 +715,21 @@ def _process_one_item(
         )
         result["verify"] = verify_outcome["verify"]
         result["self_heal_attempts"] = verify_outcome["attempts"]
+        shippable = verify_outcome["status"] in {"verified", "verified_with_markers"}
+        if verify_outcome["status"] == "verified_with_markers":
+            # PR opens with markers; the steward's guardrail blocks the
+            # merge and its resolve-on-branch remediation takes over.
+            item["markers_deferred_to_steward"] = True
+            item["last_failure"] = verify_outcome.get("last_finding_summary", "")
 
-        if verify_outcome["status"] == "verified" and not _quality_gate_passed(
+        if shippable and not _quality_gate_passed(
             manifest, repo_path, item, result
         ):
             # Eval-gate quarantine (P1, config-gated): structurally valid but
             # below the calibrated quality bar — do not propagate/PR/merge.
             item["status"] = "quarantined"
             item["verified_at"] = utc_now()
-        elif verify_outcome["status"] == "verified":
+        elif shippable:
             item["status"] = "verified"
             from .propagate import propagate_repo
 
@@ -827,6 +833,46 @@ def _process_one_item(
     return result
 
 
+_MARKER_FINDING_TYPES = frozenset({"needs_research_marker"})
+_JUDGE_FINDING_TYPE = "quality_below_threshold"
+
+
+def _is_marker_blocker(text: object) -> bool:
+    return isinstance(text, str) and "needs-research" in text.lower()
+
+
+def _is_marker_only_judge_finding(finding: dict[str, Any]) -> bool:
+    score, threshold = finding.get("score"), finding.get("threshold")
+    blockers = finding.get("blockers") or []
+    if not isinstance(score, int) or not isinstance(threshold, int):
+        return False
+    return score >= threshold and bool(blockers) and all(
+        _is_marker_blocker(b) for b in blockers
+    )
+
+
+def is_markers_only_failure(findings: list[dict[str, Any]]) -> bool:
+    """True when every verification *error* is an unresolved needs-research marker.
+
+    That covers the structural marker check and a judge verdict that cleared
+    the score bar but listed only marker blockers. Such content is good enough
+    to ship as a PR; the steward resolves the markers on the branch with the
+    research agent (bounded), then merges. ``manual-review`` markers and any
+    other error still park the item for a human.
+    """
+    errors = [f for f in findings if f.get("severity", "error") == "error"]
+    if not errors:
+        return False
+    for finding in errors:
+        kind = finding.get("type")
+        if kind in _MARKER_FINDING_TYPES:
+            continue
+        if kind == _JUDGE_FINDING_TYPE and _is_marker_only_judge_finding(finding):
+            continue
+        return False
+    return True
+
+
 def _verify_with_self_heal(
     manifest: OrgManifest,
     workspace: Path,
@@ -870,6 +916,21 @@ def _verify_with_self_heal(
             }
         # Collect findings from this attempt.
         last_findings = _collect_verify_findings(last_report)
+        if is_markers_only_failure(last_findings):
+            # The self-heal agent has no research step, so it can't clear
+            # needs-research markers — don't burn heal runs on them. Ship
+            # the PR; the steward resolves markers on the branch.
+            return {
+                "status": "verified_with_markers",
+                "verify": {
+                    "status": last_report["status"],
+                    "work_item_count": last_report["work_item_count"],
+                },
+                "attempts": attempts,
+                "last_finding_summary": "; ".join(
+                    f"{f['type']}: {f['message'][:160]}" for f in last_findings[:3]
+                ),
+            }
         if attempt_num >= VERIFY_SELF_HEAL_MAX_ATTEMPTS:
             break
         # Ask the agent to address the findings, then re-verify.
@@ -2793,6 +2854,7 @@ def _open_work_item_pr(
             validation_report=validation_report,
             auto_merge=False,
             work_id=item["work_id"],
+            allow_needs_research=bool(item.get("markers_deferred_to_steward")),
         )
     except GitOpsError as exc:
         return {"status": "error", "reason": str(exc)}
