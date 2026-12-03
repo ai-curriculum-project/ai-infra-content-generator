@@ -109,6 +109,7 @@ def prepare_pr(
     validation_report: dict[str, Any],
     auto_merge: bool = False,
     work_id: str | None = None,
+    allow_needs_research: bool = False,
 ) -> dict[str, Any]:
     # Union work_items + backlog_items so backlog work (e.g.
     # exercise_depth_followup) can also have PRs opened for it.
@@ -133,6 +134,7 @@ def prepare_pr(
         changed_files=changed,
         ci_status="unknown",
         auto_merge=auto_merge,
+        allow_needs_research=allow_needs_research,
     )
     if not decision.allowed:
         raise GitOpsError("Guardrails blocked PR creation: " + "; ".join(decision.blockers))

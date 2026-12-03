@@ -321,3 +321,45 @@ def test_default_http_fetcher_resolves_relative_location_header():
 
     assert result.status == 301
     assert result.final_url == "https://example.com/en/blog/new-path"
+
+
+def test_handler_completes_item_whose_urls_are_all_placeholders(tmp_path):
+    """Deferred items written before the audit learned to skip placeholder
+    URLs must clear on retry instead of re-deferring forever."""
+    body = "Clone https://github.com/<org and see https://github.com/your-org/x/*"
+    workspace = _make_workspace(tmp_path, "repo-a", "docs/notes.md", body)
+    item = {
+        "type": "refresh_links",
+        "repo": "repo-a",
+        "path": "docs/notes.md",
+        "details": [
+            {"url": "https://github.com/<org", "status": 404, "reason": "Not Found"},
+            {"url": "https://github.com/your-org/x/*", "status": 404, "reason": "Not Found"},
+        ],
+    }
+    result = handle_refresh_links_item(
+        workspace=workspace, item=item,
+        http_fetcher=_fetcher({}), wayback_fetcher=_wayback({}), open_pr=False,
+    )
+    assert result["status"] == "no_action_now_alive"
+    assert result["reason"] == "only_placeholder_urls"
+    assert (workspace / "repo-a" / "docs/notes.md").read_text() == body
+
+
+def test_handler_rechecks_backtick_url_without_the_backtick(tmp_path):
+    body = "Providers: `https://deepgram.com/`."
+    workspace = _make_workspace(tmp_path, "repo-a", "docs/notes.md", body)
+    item = {
+        "type": "refresh_links",
+        "repo": "repo-a",
+        "path": "docs/notes.md",
+        "details": [{"url": "https://deepgram.com/`", "status": 404, "reason": "Not Found"}],
+    }
+    result = handle_refresh_links_item(
+        workspace=workspace, item=item,
+        http_fetcher=_fetcher({
+            "https://deepgram.com/": FetchResult(200, "https://deepgram.com/"),
+        }),
+        wayback_fetcher=_wayback({}), open_pr=False,
+    )
+    assert result["status"] == "no_action_now_alive"

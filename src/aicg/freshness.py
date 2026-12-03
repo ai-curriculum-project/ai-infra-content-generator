@@ -75,7 +75,25 @@ _MD_EXTENSIONS = {".md", ".mdx"}
 # never part of the URL itself. Includes the quote characters that show
 # up when a URL is the value of a JSON/YAML string in a code sample —
 # the audit was picking up ``http://x/y"`` and flagging it broken.
-_URL_TRAILING_STRIP = '.,;:!?"\'}'
+# The backtick covers inline-code spans: ``https://deepgram.com/`` in
+# backticks was checked as ``https://deepgram.com/` `` and flagged 404.
+_URL_TRAILING_STRIP = '.,;:!?"\'}`'
+# Non-citation URL shapes that survive the host-based placeholder rules:
+#   * glob / regex patterns (``.../workflows/*@refs/tags/v*``)
+#   * an unclosed angle placeholder (``github.com/<org`` — the bare-URL
+#     regex stops at ``>`` so ``<[A-Za-z_][\w-]*>`` never matches)
+#   * ``your-org``-style owner/repo path segments on any host
+#   * expiring signed download URLs (``sig=``, ``jwt=``, S3 signatures) —
+#     a redirect target pasted into a doc, dead within the hour
+_GLOB_OR_ANGLE_RE = re.compile(r"[*<]")
+_PLACEHOLDER_PATH_SEGMENT_RE = re.compile(
+    r"/(your|my)[-_]?(org|organi[sz]ation|user(name)?|repo(sitory)?|account|team|"
+    r"project|company)(/|$)",
+    re.IGNORECASE,
+)
+_SIGNED_URL_RE = re.compile(
+    r"[?&](sig|jwt|signature|x-amz-signature|x-goog-signature)=", re.IGNORECASE
+)
 # Example / reserved hosts that should never be treated as live external
 # links. RFC 2606 (.example/.test/.invalid/.localhost TLDs and the
 # example.com/.net/.org domains), the loopback range, link-local, and
@@ -692,7 +710,7 @@ def _collect_markdown_urls(repo_path: Path) -> dict[str, list[str]]:
         urls: list[str] = []
         for pattern in (_MARKDOWN_LINK_RE, _AUTOLINK_RE, _BARE_URL_RE):
             for match in pattern.finditer(text):
-                url = match.group(1).rstrip(_URL_TRAILING_STRIP)
+                url = normalize_url(match.group(1))
                 if not url or _is_example_url(url):
                     continue
                 if url not in urls:
@@ -700,6 +718,30 @@ def _collect_markdown_urls(repo_path: Path) -> dict[str, list[str]]:
         if urls:
             urls_by_file[rel] = urls
     return urls_by_file
+
+
+def normalize_url(url: str) -> str:
+    """Strip prose/inline-code punctuation that glues onto a URL's tail."""
+    return url.rstrip(_URL_TRAILING_STRIP)
+
+
+def _is_non_citation_url(url: str) -> bool:
+    return bool(
+        _GLOB_OR_ANGLE_RE.search(url)
+        or _PLACEHOLDER_PATH_SEGMENT_RE.search(url)
+        or _SIGNED_URL_RE.search(url)
+    )
+
+
+def is_unfetchable_url(url: str) -> bool:
+    """True when a stored broken-link URL was never a real citation.
+
+    Used to clear ``refresh_links`` items recorded before the audit learned
+    these shapes. Deliberately narrower than ``_is_example_url``: it does not
+    re-apply the example-host rules, which the audit already enforced when
+    the item was created.
+    """
+    return _is_non_citation_url(normalize_url(url))
 
 
 def _is_example_url(url: str) -> bool:
@@ -729,6 +771,8 @@ def _is_example_url(url: str) -> bool:
     """
     if not url.startswith(("http://", "https://")):
         return False
+    if _is_non_citation_url(url):
+        return True
     # Template tokens anywhere in the URL → never a real fetchable URL.
     if _PLACEHOLDER_URL_RE.search(url):
         return True

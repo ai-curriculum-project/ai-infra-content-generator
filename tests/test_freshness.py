@@ -610,3 +610,52 @@ def test_severity_bias_promotes_high_refresh_above_structural(tmp_path: Path) ->
     # MUST jump structural gaps; low-severity refresh MUST sit after.
     assert p_high < p_structural
     assert p_structural < p_low
+
+
+def test_audit_links_skips_globs_unclosed_placeholders_and_signed_urls(
+    tmp_path: Path,
+) -> None:
+    """Regression (2026-12-02): 70% of deferred refresh_links URLs were
+    false positives — inline-code backticks glued to the URL, glob/regex
+    patterns, unclosed ``<org`` placeholders, ``your-org`` path owners,
+    and expiring signed download URLs. None of these are citations."""
+    signed = (
+        "https://release-assets.githubusercontent.com/asset/1?sp=r&se=2026-11-08"
+        "&sig=abc%3D&jwt=eyJ0&response-content-type=application%2Foctet-stream"
+    )
+    body = "\n".join(
+        [
+            "Providers: `https://deepgram.com/`.",
+            "Pin to https://github.com/slsa-framework/slsa-github-generator/* only.",
+            "Subject: https://github.com/ai-infra-curriculum/.*@refs/tags/v.*",
+            "Clone https://github.com/<org then cd in.",
+            "See https://github.com/your-org/churn-predictor for the template.",
+            f"Download {signed}",
+            "Real: [link](https://www.redhat.com/sysadmin/gone)",
+        ]
+    ) + "\n"
+    repo = tmp_path / "repo"
+    write_file(repo / "modules/mod-001/README.md", body)
+    seen: list[str] = []
+
+    def fake_fetch(url: str) -> tuple[int | None, str]:
+        seen.append(url)
+        if "deepgram.com" in url and not url.endswith("`"):
+            return 200, "OK"
+        return 404, "Not Found"
+
+    report = audit_links(repo, url_fetcher=fake_fetch)
+    flagged = {f["url"] for f in report["broken_findings"]}
+    assert flagged == {"https://www.redhat.com/sysadmin/gone"}
+    assert "https://deepgram.com/" in seen  # checked, without the backtick
+    assert not any("`" in u for u in seen)
+
+
+def test_is_unfetchable_url_normalizes_then_applies_placeholder_rules() -> None:
+    from aicg.freshness import is_unfetchable_url
+
+    assert is_unfetchable_url("https://github.com/<org")
+    assert is_unfetchable_url("https://github.com/your-org/repo")
+    assert is_unfetchable_url("https://x.org/a/*")
+    assert not is_unfetchable_url("https://deepgram.com/`")  # real once stripped
+    assert not is_unfetchable_url("https://docs.sigstore.dev/signing/overview/")

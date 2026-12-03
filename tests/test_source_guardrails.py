@@ -101,3 +101,36 @@ def test_deleted_changed_files_are_ignored(tmp_path):
     )
 
     assert decision.allowed
+
+
+def test_pr_creation_may_carry_needs_research_when_opted_in(tmp_path):
+    """Marker-only verified content opens a PR (the steward resolves the
+    markers on the branch); merging and manual-review stay blocked."""
+    repo = tmp_path / "repo"
+    sol = "modules/mod-001/exercise-01/SOLUTION.md"
+    write_file(repo / sol, "# Solution\n\n<!-- needs-research: source -->\n")
+
+    opened = evaluate_guardrails(
+        repo, branch="aicg/x", changed_files=[sol], allow_needs_research=True
+    )
+    assert opened.allowed
+    assert any("needs-research" in w for w in opened.warnings)
+
+    default = evaluate_guardrails(repo, branch="aicg/x", changed_files=[sol])
+    assert not default.allowed
+
+    merging = evaluate_guardrails(
+        repo, branch="aicg/x", changed_files=[sol], ci_status="success",
+        auto_merge=True, allow_needs_research=True,
+    )
+    assert not merging.allowed  # opt-in never applies to a merge
+
+
+def test_manual_review_still_blocks_with_needs_research_opt_in(tmp_path):
+    repo = tmp_path / "repo"
+    sol = "modules/mod-001/exercise-01/SOLUTION.md"
+    write_file(repo / sol, "# Solution\n\n<!-- manual-review: check -->\n")
+    decision = evaluate_guardrails(
+        repo, branch="aicg/x", changed_files=[sol], allow_needs_research=True
+    )
+    assert not decision.allowed

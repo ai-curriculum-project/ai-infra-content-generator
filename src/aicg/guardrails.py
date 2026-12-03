@@ -55,7 +55,14 @@ def evaluate_guardrails(
     ci_status: str = "unknown",
     auto_merge: bool = False,
     force_push: bool = False,
+    allow_needs_research: bool = False,
 ) -> GuardrailDecision:
+    """Decide whether a PR may be created (or merged, with ``auto_merge``).
+
+    ``allow_needs_research`` lets PR *creation* carry needs-research markers
+    (downgraded to a warning) so the steward can resolve them on the branch.
+    It never applies when ``auto_merge`` is set, and never to manual-review.
+    """
     blockers: list[str] = []
     warnings: list[str] = []
     branch = branch or current_branch(repo_path)
@@ -70,7 +77,12 @@ def evaluate_guardrails(
     if any(item["type"] == "manual_review" for item in marker_findings):
         blockers.append("Manual-review markers are present.")
     if any(item["type"] == "needs_research" for item in marker_findings):
-        blockers.append("needs-research markers are present.")
+        if allow_needs_research and not auto_merge:
+            warnings.append(
+                "needs-research markers are present; the steward resolves them on the branch."
+            )
+        else:
+            blockers.append("needs-research markers are present.")
 
     restricted = [
         path for path in changed_files if matches_any(path, RESTRICTED_AUTO_MERGE_PATTERNS)
