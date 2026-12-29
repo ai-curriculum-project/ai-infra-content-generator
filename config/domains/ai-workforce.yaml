@@ -237,6 +237,22 @@
         "Prompt Systems Engineer",
         "Clinical Prompt Engineer"
       ]
+    },
+    {
+      "id": "ai-content-strategist",
+      "title": "AI Content Strategist",
+      "level": 30,
+      "learning_repo": "ai-content-strategist-learning",
+      "solution_repo": "ai-content-strategist-solutions",
+      "aliases": [
+        "AI Optimization Content Strategist",
+        "AI Search Content Strategist",
+        "AI Content Strategy & Enablement Lead",
+        "Content Strategist, AI & Storytelling",
+        "Director, AI Content Strategy",
+        "AI Content Strategist & Editorial Lead",
+        "AI Information Architect / Content Strategist"
+      ]
     }
   ]
 }

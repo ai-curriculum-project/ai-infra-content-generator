@@ -30,7 +30,8 @@
     "ai-enablement-lead": "Org-wide AI adoption: tool selection, usage policy, training programs, champions networks, measuring impact",
     "ai-workflow-specialist": "Finding workflows that are worth automating, Building in no-code and low-code AI platforms, Prompts inside workflows, Running the automation like a pr",
     "ai-augmented-consultant": "AI use-case discovery with clients, Consulting production with AI co-pilots, Advising clients on AI adoption, Delivering engagements and growing the p",
-    "prompt-engineer": "Prompts as product surfaces, Evaluation and regression discipline for prompt work, Designing agent and multi-step behavior, Partnering with domain SME"
+    "prompt-engineer": "Prompts as product surfaces, Evaluation and regression discipline for prompt work, Designing agent and multi-step behavior, Partnering with domain SME",
+    "ai-content-strategist": "Editorial standards for AI-generated content, AI-search / AEO content strategy, Content operations at model-scale, Governance, IP and risk in AI-gener"
   },
   "quick_start_role": "ai-assisted-software-engineer",
   "technologies": {
